@@ -1,0 +1,11 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #FAF0E6;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+#root {
+  min-height: 100vh;
+}

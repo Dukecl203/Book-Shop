@@ -1,0 +1,33 @@
+/* ========== CUSTOMER THEME (Modern Cultural Bookstore) ========== */
+.customer-theme {
+  --customer-bg: #FAF0E6;
+  --customer-bg-alt: #F5EDE4;
+  --customer-primary: #1F2933;
+  --customer-accent: #6B4F3A;
+  --customer-gold: #C89B3C;
+  --customer-text: #1F2933;
+  --customer-text-muted: #52606D;
+  --customer-border: #CBD2D9;
+  --customer-card-bg: #FFFFFF;
+  --customer-shadow: 0 4px 24px rgba(31, 41, 51, 0.08);
+  --customer-shadow-hover: 0 12px 40px rgba(31, 41, 51, 0.12);
+}
+
+/* ========== ADMIN THEME (Modern Dashboard) ========== */
+.admin-theme {
+  --admin-bg: #F1F5F9;
+  --admin-sidebar: #0F172A;
+  --admin-sidebar-text: #94A3B8;
+  --admin-sidebar-hover: #1E293B;
+  --admin-sidebar-active: #3B82F6;
+  --admin-primary: #3B82F6;
+  --admin-primary-hover: #2563EB;
+  --admin-card: #FFFFFF;
+  --admin-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --admin-text: #0F172A;
+  --admin-text-muted: #64748B;
+  --admin-border: #E2E8F0;
+  --admin-success: #10B981;
+  --admin-warning: #F59E0B;
+  --admin-info: #06B6D4;
+}
