@@ -1,60 +1,81 @@
-# Book Shop / Book Management System
+# Book Shop
 
-Book shop and inventory system.  
-**Backend:** MongoDB + Express · **Frontend:** React + Bootstrap
+Online book shop and inventory system. Customers can browse books, place orders, and leave reviews. Admins manage catalog, suppliers, orders, and stock.
 
----
+**Backend:** MongoDB + Express · **Frontend:** React + Vite + Ant Design / Bootstrap
+
+## Features
+
+- Book catalog with authors, publishers, and nested categories
+- Customer auth, cart/orders, payments, and reviews
+- Favorites and order history
+- Admin dashboard for books, orders, and inventory supply
+- Email notifications (Nodemailer / Resend)
+- Documented ERD and MongoDB schema
+
+## Tech Stack
+
+| Layer | Technologies |
+|--------|----------------|
+| Frontend | React 18, Vite, Ant Design, Bootstrap, Axios, React Router |
+| Backend | Node.js, Express, MongoDB (Mongoose), JWT, bcryptjs, Multer, Nodemailer, Resend |
 
 ## Docs
 
-- **[ERD (Entity Relationship Diagram)](docs/ERD.md)** — Full ERD (Mermaid), relationships, enums, category tree
-- **[MongoDB schema](docs/MONGODB-SCHEMA.md)** — Collections, indexes, Mongoose notes
+- [ERD (Entity Relationship Diagram)](docs/ERD.md) — Mermaid ERD, relationships, enums
+- [MongoDB schema](docs/MONGODB-SCHEMA.md) — Collections, indexes, Mongoose notes
 
----
+## Domain entities
 
-## Entities (from ERD)
+| Entity | Description |
+|--------|-------------|
+| User | Customers & admins |
+| Book | Product (category, publisher, authors) |
+| Author / BookAuthor | Many-to-many authorship |
+| Category | Tree via `parent_category_id` |
+| Publisher | Book publisher |
+| Order / OrderItem | Sales order and line items |
+| Payment | Payment method & status |
+| Review | User reviews on books |
+| Supplier / BookSupply | Inventory supply records |
 
-| #  | Entity      | Description |
-|----|-------------|-------------|
-| 1  | User        | Customers & admins (role, orders, reviews) |
-| 2  | Book        | Main product (category, publisher, authors) |
-| 3  | Author      | Book authors |
-| 4  | BookAuthor  | Book ↔ Author (many-to-many) |
-| 5  | Category    | Classification (tree via parent_category_id) |
-| 6  | Publisher   | Book publisher |
-| 7  | Order       | Sales order (user, payment, status) |
-| 8  | OrderItem   | Line items (order, book, quantity, price) |
-| 9  | Payment     | Payment method & status |
-| 10 | Review      | User reviews on books |
-| 11 | Supplier    | Inventory supplier |
-| 12 | BookSupply  | Book supply / import records |
+## Prerequisites
 
----
+- Node.js 18+
+- MongoDB running locally or remote URI
+- npm
 
 ## Quick start
 
-1. **MongoDB** must be running locally (or set `MONGODB_URI` in `backend/.env`).
+1. **Backend**
 
-2. **Backend** (Express + MongoDB):
-   ```bash
-   cd backend
-   cp .env.example .env   # edit .env if needed
-   npm install
-   npm run seed           # optional: seed admin + sample books
-   npm run dev
-   ```
-   API: http://localhost:5000
+```bash
+cd backend
+cp .env.example .env   # edit MONGODB_URI, JWT_SECRET, etc.
+npm install
+npm run seed           # optional: admin + sample books
+npm run dev
+```
 
-3. **Frontend** (React + Bootstrap):
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-   App: http://localhost:5173 (proxies `/api` to backend)
+API: `http://localhost:5000`
 
-**Seed accounts:**  
-- Admin: `admin@bookshop.com` / `admin123`  
-- Customer: `customer@bookshop.com` / `customer123`
+2. **Frontend**
 
-See `docs/ERD.md` for the full diagram and relationship overview.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+App: `http://localhost:5173` (proxies `/api` to the backend)
+
+### Seed accounts
+
+| Role | Email | Password |
+|------|--------|----------|
+| Admin | `admin@bookshop.com` | `admin123` |
+| Customer | `customer@bookshop.com` | `customer123` |
+
+## License
+
+Educational / portfolio project.
